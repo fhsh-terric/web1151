@@ -76,7 +76,7 @@
 			if(game.turn[1]>=0) return;
 			let me=event.target;
 			let cards=Array.from(document.getElementsByClassName("card"));
-			let idx=cards.findIndex((c)=>(c==me));
+			let idx=cards.indexOf(me);//cards.findIndex((c)=>(c==me));
 		
 			cards[idx].innerHTML=game.nums[idx];
 			if(game.turn[0]==-1) {
