@@ -107,9 +107,9 @@
 		}
 		function ufo_move(u) {
 			if(u.pos.y < 740) {
-				u.pos.x+=getRandom(-2,2) ;
-				u.pos.x=Math.max(0,u.pos.x);
-				u.pos.x=Math.min(740,u.pos.x);
+				u.pos.x+=getRandom(-2,2);
+				u.pos.x=Math.max(3,u.pos.x);
+				u.pos.x=Math.min(737,u.pos.x);
 				u.pos.y++;
 				setPos(u);
 			} else game_over();
@@ -127,6 +127,7 @@
 		}
 		function game_over() {
 			clearInterval(game.ufoTimer);
+			Array.from(document.getElementsByClassName("ufo")).forEach((u)=>die(u));
 		}
 		function mykeydown(ev) {
 			ev.preventDefault();
